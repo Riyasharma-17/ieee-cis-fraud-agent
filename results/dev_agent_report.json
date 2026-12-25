@@ -1,0 +1,997 @@
+{
+  "dev_ids_count": 10,
+  "without_graph": {
+    "count": 10,
+    "use_graph": false,
+    "model": "gemini-3.5-flash-lite",
+    "decisions": {
+      "approve": 0,
+      "human_review": 8,
+      "block": 2
+    },
+    "guardrail_pass_count": 10,
+    "failure_count": 0,
+    "failures": [],
+    "latency_ms": {
+      "total": 27319.27,
+      "avg": 2731.93
+    },
+    "tokens": {
+      "input": 15776,
+      "output": 3367,
+      "total": 19143
+    }
+  },
+  "with_graph": {
+    "count": 10,
+    "use_graph": true,
+    "model": "gemini-3.5-flash-lite",
+    "decisions": {
+      "approve": 1,
+      "human_review": 7,
+      "block": 2
+    },
+    "guardrail_pass_count": 10,
+    "failure_count": 0,
+    "failures": [],
+    "latency_ms": {
+      "total": 32353.58,
+      "avg": 3235.36
+    },
+    "tokens": {
+      "input": 18860,
+      "output": 3762,
+      "total": 22622
+    }
+  },
+  "cases_without_graph": [
+    {
+      "transaction_id": 3401295,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "block",
+      "reasons": [
+        "Model score 0.998138 is at or above t_high 0.380369",
+        "Baseline band is block"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.998138394891665
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "block"
+        },
+        {
+          "tool": "get_transaction",
+          "field": "TransactionAmt",
+          "value": 84.83
+        },
+        {
+          "tool": "get_transaction",
+          "field": "ProductCD",
+          "value": "C"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 4348.77,
+      "input_tokens": 1994,
+      "output_tokens": 338,
+      "total_tokens": 2332,
+      "cached": true
+    },
+    {
+      "transaction_id": 3413593,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.040616 falls in the human_review gray zone between t_low 0.027656 and t_high 0.380369."
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.040616381445949
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 2041.75,
+      "input_tokens": 1462,
+      "output_tokens": 333,
+      "total_tokens": 1795,
+      "cached": true
+    },
+    {
+      "transaction_id": 3413885,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.097747 falls within the human review band between t_low 0.027656 and t_high 0.380369"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0977468385743269
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 2094.9,
+      "input_tokens": 1417,
+      "output_tokens": 332,
+      "total_tokens": 1749,
+      "cached": true
+    },
+    {
+      "transaction_id": 3421088,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.087329 is in the gray zone between t_low 0.027656 and t_high 0.380369",
+        "Baseline band is human_review"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.087329083067732
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_transaction",
+        "get_model_score",
+        "search_policy"
+      ],
+      "latency_ms": 2141.86,
+      "input_tokens": 1417,
+      "output_tokens": 340,
+      "total_tokens": 1757,
+      "cached": true
+    },
+    {
+      "transaction_id": 3423538,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "block",
+      "reasons": [
+        "Model score 0.740415 exceeds t_high 0.380369",
+        "Baseline band is block"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.74041472909023
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "block"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 1863.8,
+      "input_tokens": 1414,
+      "output_tokens": 263,
+      "total_tokens": 1677,
+      "cached": true
+    },
+    {
+      "transaction_id": 3436607,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.032404 is between t_low 0.027656 and t_high 0.380369, placing the transaction in the human_review gray zone."
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0324040607502511
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 3061.16,
+      "input_tokens": 1418,
+      "output_tokens": 339,
+      "total_tokens": 1757,
+      "cached": true
+    },
+    {
+      "transaction_id": 3442296,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.296549649984598 is in the gray zone between t_low 0.0276562751750054 and t_high 0.380368753654733",
+        "ProductCD is C with TransactionAmt 49.553"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.296549649984598
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_transaction",
+          "field": "TransactionAmt",
+          "value": 49.553
+        },
+        {
+          "tool": "get_transaction",
+          "field": "ProductCD",
+          "value": "C"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 2627.67,
+      "input_tokens": 1957,
+      "output_tokens": 410,
+      "total_tokens": 2367,
+      "cached": true
+    },
+    {
+      "transaction_id": 3471354,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.094610 is between t_low 0.027656 and t_high 0.380369",
+        "Baseline band is human_review"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0946103624827033
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 2678.44,
+      "input_tokens": 1417,
+      "output_tokens": 337,
+      "total_tokens": 1754,
+      "cached": true
+    },
+    {
+      "transaction_id": 3471648,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.029399 is in the gray zone between t_low 0.027656 and t_high 0.380369",
+        "Baseline band indicates human_review"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0293991395025483
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 4161.04,
+      "input_tokens": 1873,
+      "output_tokens": 342,
+      "total_tokens": 2215,
+      "cached": false
+    },
+    {
+      "transaction_id": 3476911,
+      "use_graph": false,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.029333 falls in the human_review gray zone between t_low 0.027656 and t_high 0.380369"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0293333669476272
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy"
+      ],
+      "latency_ms": 2299.88,
+      "input_tokens": 1407,
+      "output_tokens": 333,
+      "total_tokens": 1740,
+      "cached": false
+    }
+  ],
+  "cases_with_graph": [
+    {
+      "transaction_id": 3401295,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "block",
+      "reasons": [
+        "Model score 0.998138 exceeds the t_high threshold 0.380369",
+        "Baseline band is block"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.998138394891665
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "block"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 6539.8,
+      "input_tokens": 2274,
+      "output_tokens": 262,
+      "total_tokens": 2536,
+      "cached": false
+    },
+    {
+      "transaction_id": 3413593,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.040616 falls within the gray zone [0.027656, 0.380369] requiring investigation",
+        "Baseline band is designated as human_review",
+        "Linked transactions show 7 connected nodes with 0 known fraud count"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.040616381445949
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "total_linked_count",
+          "value": 7
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 0
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_transaction",
+        "get_model_score",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2832.19,
+      "input_tokens": 1806,
+      "output_tokens": 398,
+      "total_tokens": 2204,
+      "cached": false
+    },
+    {
+      "transaction_id": 3413885,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.0977 is in the gray zone between t_low 0.0277 and t_high 0.3804",
+        "Linked transactions show 3 known frauds in the historical graph"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0977468385743269
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 3
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 3355.41,
+      "input_tokens": 1791,
+      "output_tokens": 363,
+      "total_tokens": 2154,
+      "cached": false
+    },
+    {
+      "transaction_id": 3421088,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.0873 is in the human_review gray zone between t_low 0.0277 and t_high 0.3804",
+        "Linked transactions show 26 known frauds out of 360 linked transactions"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.087329083067732
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 26
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "total_linked_count",
+          "value": 360
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_transaction",
+        "get_model_score",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2617.73,
+      "input_tokens": 1793,
+      "output_tokens": 393,
+      "total_tokens": 2186,
+      "cached": false
+    },
+    {
+      "transaction_id": 3423538,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "block",
+      "reasons": [
+        "Model score 0.740415 exceeds t_high threshold 0.380369",
+        "Baseline band is block"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.74041472909023
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "block"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2533.14,
+      "input_tokens": 1662,
+      "output_tokens": 288,
+      "total_tokens": 1950,
+      "cached": false
+    },
+    {
+      "transaction_id": 3436607,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "approve",
+      "reasons": [
+        "Model score 0.032404 is in the gray zone above t_low 0.027656 but below t_high 0.380369.",
+        "Total linked count is 95 with 0 known prior fraud.",
+        "Transaction amount 49 is consistent with linked transaction mean 154.38 and max 2161."
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0324040607502511
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "total_linked_count",
+          "value": 95
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 0
+        },
+        {
+          "tool": "get_transaction",
+          "field": "TransactionAmt",
+          "value": 49
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "mean",
+          "value": 154.38
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 3724.47,
+      "input_tokens": 2333,
+      "output_tokens": 511,
+      "total_tokens": 2844,
+      "cached": false
+    },
+    {
+      "transaction_id": 3442296,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.296549649984598 falls in the human_review gray zone between t_low 0.0276562751750054 and t_high 0.380368753654733"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.296549649984598
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_transaction",
+        "get_model_score",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2352.25,
+      "input_tokens": 1660,
+      "output_tokens": 385,
+      "total_tokens": 2045,
+      "cached": false
+    },
+    {
+      "transaction_id": 3471354,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.094610 falls in the gray zone [0.027656, 0.380369]",
+        "Graph context shows known prior fraud count of 1 with conflicting signals"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0946103624827033
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 1
+        },
+        {
+          "tool": "get_transaction",
+          "field": "TransactionAmt",
+          "value": 169
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_transaction",
+        "get_model_score",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2836.09,
+      "input_tokens": 2326,
+      "output_tokens": 438,
+      "total_tokens": 2764,
+      "cached": false
+    },
+    {
+      "transaction_id": 3471648,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Model score 0.029399 is between t_low 0.027656 and t_high 0.380369",
+        "Linked transactions show 2 known frauds in ego graph"
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0293991395025483
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_linked_transactions",
+          "field": "known_fraud_count",
+          "value": 2
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "search_policy",
+        "get_linked_transactions"
+      ],
+      "latency_ms": 2626.64,
+      "input_tokens": 1560,
+      "output_tokens": 365,
+      "total_tokens": 1925,
+      "cached": false
+    },
+    {
+      "transaction_id": 3476911,
+      "use_graph": true,
+      "model": "gemini-3.5-flash-lite",
+      "decision": "human_review",
+      "reasons": [
+        "Score 0.029333 is between t_low 0.027656 and t_high 0.380369, placing it in the human review band."
+      ],
+      "evidence": [
+        {
+          "tool": "get_model_score",
+          "field": "score",
+          "value": 0.0293333669476272
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_low",
+          "value": 0.0276562751750054
+        },
+        {
+          "tool": "get_model_score",
+          "field": "t_high",
+          "value": 0.380368753654733
+        },
+        {
+          "tool": "get_model_score",
+          "field": "baseline_band",
+          "value": "human_review"
+        }
+      ],
+      "guardrail_passed": true,
+      "failure_reason": null,
+      "steps": 2,
+      "tools_called": [
+        "get_model_score",
+        "get_transaction",
+        "get_linked_transactions",
+        "search_policy"
+      ],
+      "latency_ms": 2935.86,
+      "input_tokens": 1655,
+      "output_tokens": 359,
+      "total_tokens": 2014,
+      "cached": false
+    }
+  ]
+}

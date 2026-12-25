@@ -1,0 +1,183 @@
+{
+  "feature_count": 431,
+  "excluded_cols": [
+    "TransactionDT",
+    "TransactionID",
+    "isFraud"
+  ],
+  "logistic_regression_val": {
+    "pr_auc": 0.416652,
+    "t_low": 0.361851,
+    "t_high": 0.971296,
+    "counts": {
+      "total": 88581,
+      "approve": 62779,
+      "human_review": 24830,
+      "block": 972
+    },
+    "rates": {
+      "approve_pct": 70.87,
+      "human_review_pct": 28.03,
+      "block_pct": 1.1
+    },
+    "block_tier": {
+      "precision": 0.751,
+      "recall": 0.24,
+      "false_block_rate": 0.002829,
+      "true_positives": 730,
+      "false_positives": 242
+    },
+    "flagged_tier_block_plus_review": {
+      "precision": 0.0943,
+      "recall": 0.8001,
+      "true_positives": 2434,
+      "false_positives": 23368
+    },
+    "approve_tier": {
+      "missed_fraud_count": 608,
+      "missed_fraud_rate": 0.009685
+    }
+  },
+  "lightgbm_val": {
+    "pr_auc": 0.624698,
+    "t_low": 0.027656,
+    "t_high": 0.380369,
+    "counts": {
+      "total": 88581,
+      "approve": 78799,
+      "human_review": 8280,
+      "block": 1502
+    },
+    "rates": {
+      "approve_pct": 88.96,
+      "human_review_pct": 9.35,
+      "block_pct": 1.7
+    },
+    "block_tier": {
+      "precision": 0.8336,
+      "recall": 0.4116,
+      "false_block_rate": 0.002923,
+      "true_positives": 1252,
+      "false_positives": 250
+    },
+    "flagged_tier_block_plus_review": {
+      "precision": 0.2488,
+      "recall": 0.8001,
+      "true_positives": 2434,
+      "false_positives": 7348
+    },
+    "approve_tier": {
+      "missed_fraud_count": 608,
+      "missed_fraud_rate": 0.007716
+    }
+  },
+  "lightgbm_best_params": {
+    "num_leaves": 128,
+    "learning_rate": 0.03,
+    "min_child_samples": 100,
+    "colsample_bytree": 0.6,
+    "best_iteration": 571
+  },
+  "top_20_features_by_gain": [
+    {
+      "feature": "V258",
+      "gain": 108332.57,
+      "split": 84
+    },
+    {
+      "feature": "C1",
+      "gain": 51513.88,
+      "split": 979
+    },
+    {
+      "feature": "card2",
+      "gain": 49511.36,
+      "split": 3620
+    },
+    {
+      "feature": "C14",
+      "gain": 47834.34,
+      "split": 750
+    },
+    {
+      "feature": "card1",
+      "gain": 46493.27,
+      "split": 3949
+    },
+    {
+      "feature": "C13",
+      "gain": 43483.59,
+      "split": 1453
+    },
+    {
+      "feature": "TransactionAmt",
+      "gain": 41097.66,
+      "split": 3182
+    },
+    {
+      "feature": "addr1",
+      "gain": 39077.22,
+      "split": 3269
+    },
+    {
+      "feature": "DeviceInfo",
+      "gain": 36532.67,
+      "split": 1558
+    },
+    {
+      "feature": "D2",
+      "gain": 34551.76,
+      "split": 1248
+    },
+    {
+      "feature": "id_31",
+      "gain": 29644.36,
+      "split": 1435
+    },
+    {
+      "feature": "V257",
+      "gain": 27592.6,
+      "split": 50
+    },
+    {
+      "feature": "V294",
+      "gain": 26481.04,
+      "split": 143
+    },
+    {
+      "feature": "R_emaildomain",
+      "gain": 24401.22,
+      "split": 488
+    },
+    {
+      "feature": "D15",
+      "gain": 23800.01,
+      "split": 1750
+    },
+    {
+      "feature": "P_emaildomain",
+      "gain": 22911.52,
+      "split": 1289
+    },
+    {
+      "feature": "card5",
+      "gain": 18820.83,
+      "split": 1444
+    },
+    {
+      "feature": "V243",
+      "gain": 18772.75,
+      "split": 31
+    },
+    {
+      "feature": "D4",
+      "gain": 18538.86,
+      "split": 1524
+    },
+    {
+      "feature": "C4",
+      "gain": 17777.24,
+      "split": 128
+    }
+  ]
+}

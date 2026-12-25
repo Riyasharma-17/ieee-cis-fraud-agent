@@ -1,0 +1,795 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "t_low": 0.027656,
+  "t_high": 0.380369,
+  "flagged_test_total": 10311,
+  "flagged_test_fraud_share": 0.226845,
+  "all_200": {
+    "subset": "all_200",
+    "n_cases": 200,
+    "n_fraud": 100,
+    "n_legit": 100,
+    "sample_50_50": {
+      "systems": {
+        "model_only": {
+          "counts": {
+            "approve": 0,
+            "human_review": 144,
+            "block": 56,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.8393,
+            "recall": 0.47,
+            "fpr": 0.09
+          },
+          "positive_block_or_review": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "fpr": 1.0
+          }
+        },
+        "agent_without_graph": {
+          "counts": {
+            "approve": 0,
+            "human_review": 148,
+            "block": 52,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.8654,
+            "recall": 0.45,
+            "fpr": 0.07
+          },
+          "positive_block_or_review": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "fpr": 1.0
+          },
+          "guardrail_failures": 13,
+          "latency_ms": {
+            "total": 2870218.02,
+            "avg": 14351.09
+          },
+          "tokens": {
+            "input": 293010,
+            "output": 65556,
+            "total": 358566
+          }
+        },
+        "agent_with_graph": {
+          "counts": {
+            "approve": 7,
+            "human_review": 141,
+            "block": 52,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.7885,
+            "recall": 0.41,
+            "fpr": 0.11
+          },
+          "positive_block_or_review": {
+            "precision": 0.5181,
+            "recall": 1.0,
+            "fpr": 0.93
+          },
+          "guardrail_failures": 13,
+          "latency_ms": {
+            "total": 2284677.76,
+            "avg": 11423.39
+          },
+          "tokens": {
+            "input": 345959,
+            "output": 72894,
+            "total": 418853
+          }
+        }
+      },
+      "paired_bootstrap_diff_95ci": {
+        "with_graph_minus_without_graph": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0777,
+              "ci95_low": -0.1624,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": -0.0406,
+              "ci95_low": -0.1031,
+              "ci95_high": 0.0206
+            },
+            "fpr": {
+              "mean": 0.0404,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0891
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0184,
+              "ci95_low": 0.0055,
+              "ci95_high": 0.0338
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.071,
+              "ci95_low": -0.1273,
+              "ci95_high": -0.0217
+            }
+          }
+        },
+        "with_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0511,
+              "ci95_low": -0.1187,
+              "ci95_high": 0.0103
+            },
+            "recall": {
+              "mean": -0.0602,
+              "ci95_low": -0.1188,
+              "ci95_high": -0.0095
+            },
+            "fpr": {
+              "mean": 0.0202,
+              "ci95_low": -0.0194,
+              "ci95_high": 0.0612
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0184,
+              "ci95_low": 0.0055,
+              "ci95_high": 0.0338
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.071,
+              "ci95_low": -0.1273,
+              "ci95_high": -0.0217
+            }
+          }
+        },
+        "without_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": 0.0265,
+              "ci95_low": -0.0077,
+              "ci95_high": 0.0767
+            },
+            "recall": {
+              "mean": -0.0196,
+              "ci95_low": -0.0515,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0202,
+              "ci95_low": -0.0521,
+              "ci95_high": 0.0
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        }
+      }
+    },
+    "reweighted_to_flagged_test": {
+      "systems": {
+        "model_only": {
+          "counts": {
+            "approve": 0,
+            "human_review": 144,
+            "block": 56,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.6051,
+            "recall": 0.47,
+            "fpr": 0.09
+          },
+          "positive_block_or_review": {
+            "precision": 0.2268,
+            "recall": 1.0,
+            "fpr": 1.0
+          }
+        },
+        "agent_without_graph": {
+          "counts": {
+            "approve": 0,
+            "human_review": 148,
+            "block": 52,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.6535,
+            "recall": 0.45,
+            "fpr": 0.07
+          },
+          "positive_block_or_review": {
+            "precision": 0.2268,
+            "recall": 1.0,
+            "fpr": 1.0
+          },
+          "guardrail_failures": 13,
+          "latency_ms": {
+            "total": 2870218.02,
+            "avg": 14351.09
+          },
+          "tokens": {
+            "input": 293010,
+            "output": 65556,
+            "total": 358566
+          }
+        },
+        "agent_with_graph": {
+          "counts": {
+            "approve": 7,
+            "human_review": 141,
+            "block": 52,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.5224,
+            "recall": 0.41,
+            "fpr": 0.11
+          },
+          "positive_block_or_review": {
+            "precision": 0.2398,
+            "recall": 1.0,
+            "fpr": 0.93
+          },
+          "guardrail_failures": 13,
+          "latency_ms": {
+            "total": 2284677.76,
+            "avg": 11423.39
+          },
+          "tokens": {
+            "input": 345959,
+            "output": 72894,
+            "total": 418853
+          }
+        }
+      },
+      "paired_bootstrap_diff_95ci": {
+        "with_graph_minus_without_graph": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.1335,
+              "ci95_low": -0.2701,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": -0.0406,
+              "ci95_low": -0.1031,
+              "ci95_high": 0.0206
+            },
+            "fpr": {
+              "mean": 0.0404,
+              "ci95_low": -0.0,
+              "ci95_high": 0.0891
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0133,
+              "ci95_low": 0.0039,
+              "ci95_high": 0.0248
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.071,
+              "ci95_low": -0.1273,
+              "ci95_high": -0.0217
+            }
+          }
+        },
+        "with_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0833,
+              "ci95_low": -0.1895,
+              "ci95_high": 0.0191
+            },
+            "recall": {
+              "mean": -0.0602,
+              "ci95_low": -0.1188,
+              "ci95_high": -0.0095
+            },
+            "fpr": {
+              "mean": 0.0202,
+              "ci95_low": -0.0194,
+              "ci95_high": 0.0612
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0133,
+              "ci95_low": 0.0039,
+              "ci95_high": 0.0248
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.071,
+              "ci95_low": -0.1273,
+              "ci95_high": -0.0217
+            }
+          }
+        },
+        "without_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": 0.0502,
+              "ci95_low": -0.0144,
+              "ci95_high": 0.151
+            },
+            "recall": {
+              "mean": -0.0196,
+              "ci95_low": -0.0515,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0202,
+              "ci95_low": -0.0521,
+              "ci95_high": 0.0
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        }
+      }
+    },
+    "graph_decision_changes": {
+      "changed_count": 23,
+      "helped": 11,
+      "hurt": 12,
+      "transitions": {
+        "fraud:block->human_review": 7,
+        "fraud:human_review->block": 3,
+        "legit:block->human_review": 1,
+        "legit:human_review->approve": 7,
+        "legit:human_review->block": 5
+      }
+    }
+  },
+  "linked_subset": {
+    "subset": "linked_subset",
+    "n_cases": 144,
+    "n_fraud": 72,
+    "n_legit": 72,
+    "sample_50_50": {
+      "systems": {
+        "model_only": {
+          "counts": {
+            "approve": 0,
+            "human_review": 101,
+            "block": 43,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.814,
+            "recall": 0.4861,
+            "fpr": 0.1111
+          },
+          "positive_block_or_review": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "fpr": 1.0
+          }
+        },
+        "agent_without_graph": {
+          "counts": {
+            "approve": 0,
+            "human_review": 105,
+            "block": 39,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.8462,
+            "recall": 0.4583,
+            "fpr": 0.0833
+          },
+          "positive_block_or_review": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "fpr": 1.0
+          },
+          "guardrail_failures": 12,
+          "latency_ms": {
+            "total": 2540623.56,
+            "avg": 17643.22
+          },
+          "tokens": {
+            "input": 209761,
+            "output": 47152,
+            "total": 256913
+          }
+        },
+        "agent_with_graph": {
+          "counts": {
+            "approve": 7,
+            "human_review": 97,
+            "block": 40,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.75,
+            "recall": 0.4167,
+            "fpr": 0.1389
+          },
+          "positive_block_or_review": {
+            "precision": 0.5255,
+            "recall": 1.0,
+            "fpr": 0.9028
+          },
+          "guardrail_failures": 9,
+          "latency_ms": {
+            "total": 2014420.37,
+            "avg": 13989.03
+          },
+          "tokens": {
+            "input": 253401,
+            "output": 52964,
+            "total": 306365
+          }
+        }
+      },
+      "paired_bootstrap_diff_95ci": {
+        "with_graph_minus_without_graph": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0973,
+              "ci95_low": -0.2032,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": -0.0421,
+              "ci95_low": -0.125,
+              "ci95_high": 0.0411
+            },
+            "fpr": {
+              "mean": 0.0559,
+              "ci95_low": 0.0,
+              "ci95_high": 0.1231
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0254,
+              "ci95_low": 0.0076,
+              "ci95_high": 0.0461
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0965,
+              "ci95_low": -0.169,
+              "ci95_high": -0.0303
+            }
+          }
+        },
+        "with_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0646,
+              "ci95_low": -0.1562,
+              "ci95_high": 0.0139
+            },
+            "recall": {
+              "mean": -0.0694,
+              "ci95_low": -0.1429,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.028,
+              "ci95_low": -0.0263,
+              "ci95_high": 0.0833
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0254,
+              "ci95_low": 0.0076,
+              "ci95_high": 0.0461
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0965,
+              "ci95_low": -0.169,
+              "ci95_high": -0.0303
+            }
+          }
+        },
+        "without_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": 0.0327,
+              "ci95_low": -0.0116,
+              "ci95_high": 0.0953
+            },
+            "recall": {
+              "mean": -0.0272,
+              "ci95_low": -0.0694,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0279,
+              "ci95_low": -0.0704,
+              "ci95_high": 0.0
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        }
+      }
+    },
+    "reweighted_to_flagged_test": {
+      "systems": {
+        "model_only": {
+          "counts": {
+            "approve": 0,
+            "human_review": 101,
+            "block": 43,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.5621,
+            "recall": 0.4861,
+            "fpr": 0.1111
+          },
+          "positive_block_or_review": {
+            "precision": 0.2268,
+            "recall": 1.0,
+            "fpr": 1.0
+          }
+        },
+        "agent_without_graph": {
+          "counts": {
+            "approve": 0,
+            "human_review": 105,
+            "block": 39,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.6174,
+            "recall": 0.4583,
+            "fpr": 0.0833
+          },
+          "positive_block_or_review": {
+            "precision": 0.2268,
+            "recall": 1.0,
+            "fpr": 1.0
+          },
+          "guardrail_failures": 12,
+          "latency_ms": {
+            "total": 2540623.56,
+            "avg": 17643.22
+          },
+          "tokens": {
+            "input": 209761,
+            "output": 47152,
+            "total": 256913
+          }
+        },
+        "agent_with_graph": {
+          "counts": {
+            "approve": 7,
+            "human_review": 97,
+            "block": 40,
+            "fraud_wrongly_approved": 0
+          },
+          "positive_block": {
+            "precision": 0.4681,
+            "recall": 0.4167,
+            "fpr": 0.1389
+          },
+          "positive_block_or_review": {
+            "precision": 0.2453,
+            "recall": 1.0,
+            "fpr": 0.9028
+          },
+          "guardrail_failures": 9,
+          "latency_ms": {
+            "total": 2014420.37,
+            "avg": 13989.03
+          },
+          "tokens": {
+            "input": 253401,
+            "output": 52964,
+            "total": 306365
+          }
+        }
+      },
+      "paired_bootstrap_diff_95ci": {
+        "with_graph_minus_without_graph": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.1523,
+              "ci95_low": -0.3204,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": -0.0421,
+              "ci95_low": -0.125,
+              "ci95_high": 0.0411
+            },
+            "fpr": {
+              "mean": 0.0559,
+              "ci95_low": 0.0,
+              "ci95_high": 0.1231
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0185,
+              "ci95_low": 0.0054,
+              "ci95_high": 0.0341
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0965,
+              "ci95_low": -0.169,
+              "ci95_high": -0.0303
+            }
+          }
+        },
+        "with_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": -0.0947,
+              "ci95_low": -0.2286,
+              "ci95_high": 0.0235
+            },
+            "recall": {
+              "mean": -0.0694,
+              "ci95_low": -0.1429,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.028,
+              "ci95_low": -0.0263,
+              "ci95_high": 0.0833
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0185,
+              "ci95_low": 0.0054,
+              "ci95_high": 0.0341
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0965,
+              "ci95_low": -0.169,
+              "ci95_high": -0.0303
+            }
+          }
+        },
+        "without_graph_minus_model_only": {
+          "positive_block": {
+            "precision": {
+              "mean": 0.0576,
+              "ci95_low": -0.0199,
+              "ci95_high": 0.1771
+            },
+            "recall": {
+              "mean": -0.0272,
+              "ci95_low": -0.0694,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": -0.0279,
+              "ci95_low": -0.0704,
+              "ci95_high": 0.0
+            }
+          },
+          "positive_block_or_review": {
+            "precision": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "recall": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            },
+            "fpr": {
+              "mean": 0.0,
+              "ci95_low": 0.0,
+              "ci95_high": 0.0
+            }
+          }
+        }
+      }
+    },
+    "graph_decision_changes": {
+      "changed_count": 22,
+      "helped": 11,
+      "hurt": 11,
+      "transitions": {
+        "fraud:block->human_review": 6,
+        "fraud:human_review->block": 3,
+        "legit:block->human_review": 1,
+        "legit:human_review->approve": 7,
+        "legit:human_review->block": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "val_rows": 88581,
+  "label_delay_seconds": 2592000,
+  "max_links_per_key": 500,
+  "any_link_count": 67063,
+  "any_link_pct": 75.71,
+  "with_known_fraud_links": {
+    "count": 29195,
+    "pct": 32.96,
+    "fraud_count": 1364,
+    "fraud_rate": 0.04672
+  },
+  "without_known_fraud_links": {
+    "count": 59386,
+    "pct": 67.04,
+    "fraud_count": 1678,
+    "fraud_rate": 0.028256
+  },
+  "with_links_but_zero_known_fraud": {
+    "count": 37868,
+    "fraud_rate": 0.021496
+  },
+  "without_any_links": {
+    "count": 21518,
+    "fraud_rate": 0.040152
+  }
+}
