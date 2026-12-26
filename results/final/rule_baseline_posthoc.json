@@ -1,0 +1,20 @@
+{
+  "label": "post-hoc rule-only baseline (added after eval-freeze)",
+  "t_low": 0.027656,
+  "t_high": 0.380369,
+  "tuned_low_gray": 0.027656,
+  "val_tuning_rows": 10,
+  "val_legit_approved_at_zero_fraud": 0,
+  "test_counts": {
+    "approve": 0,
+    "human_review": 144,
+    "block": 56
+  },
+  "test_legit_approved": 0,
+  "test_fraud_approved": 0,
+  "test_block_precision_50_50": 0.8393,
+  "test_block_recall_50_50": 0.47,
+  "test_block_fpr_50_50": 0.09,
+  "test_br_fpr_50_50": 1.0,
+  "llm_calls": 0
+}
