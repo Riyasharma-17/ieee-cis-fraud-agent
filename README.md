@@ -1,14 +1,14 @@
-# Fraud Investigation Agent (IEEE-CIS): Evaluating Causal Graph Context
+# Fraud Investigation Agent (IEEE-CIS): Evaluating Time-Safe Graph Context
 
 ## Research Question
 
 When a transaction is flagged by a fraud scoring model, should an investigator rely solely on the model score, or add an LLM investigation agent—with or without historical link (graph) context?
 
-This project runs a controlled **3-way comparison** on the exact same 200 flagged test transactions (**100 fraud, 100 legitimate**) from the **IEEE-CIS Fraud Detection** dataset:
+This project runs a controlled **3-way comparison** on the same 200 flagged test transactions (**100 fraud, 100 legitimate**) from the **IEEE-CIS Fraud Detection** dataset:
 
 1. **`model_only`**: LightGBM baseline score with validation-tuned thresholds (`t_low = 0.027656`, `t_high = 0.380369`). Blocks if `score > t_high`; otherwise routes to `human_review`.
-2. **`agent_without_graph`**: LangGraph agent (`gemini-3.5-flash-lite`) with transaction lookup and baseline band tools, Pydantic output, and plain-Python guardrails. No graph tool.
-3. **`agent_with_graph`**: Identical agent, prompt, risk policy, step limit (`6`), and guardrails, with one addition: `get_linked_transactions`, exposing strictly past, causally filtered ego-graph history.
+2. **`agent_without_graph`**: LangGraph agent (`gemini-3.5-flash-lite`) with transaction lookup, model score, and policy search tools, Pydantic output, and plain-Python guardrails. No graph tool.
+3. **`agent_with_graph`**: Identical agent, prompt, risk policy, step limit (`6`), and guardrails, with one addition: `get_linked_transactions`, exposing strictly past, time-safe ego-graph history.
 
 ---
 
@@ -48,12 +48,14 @@ Chronological 70 / 15 / 15 split on TransactionDT (no random split)
                               -> retry and leave pending
 ```
 
+---
+
 ## Leakage Controls & 30-Day Label Delay Assumption
 
 - **Strict chronological split:** Data is split 70% train / 15% validation / 15% test, ordered strictly by `TransactionDT`. No random splitting and no Kaggle test labels are used.
-- **Strictly causal graph features:** Ego-graph features are built using composite keys (`card1+card2+card5`, `card1+addr1`, `DeviceInfo+id_31`) exclusively over past transactions (`TransactionDT < target_TransactionDT`).
-- **30-day label delay assumption:** Prior fraud labels (`isFraud`) are only visible if at least **30 days** have elapsed before the target transaction timestamp. This mirrors real-world chargeback and dispute reporting lag, preventing the agent from seeing future fraud confirmations that would not exist at decision time.
-- **API error separation:** Transient API errors (`429`, timeout, `5xx`) are retried with backoff (`15s`, `30s`, `60s`) and left **pending** if unresolved. They are never falsified into `human_review` or cached as model decisions.
+- **Time-safe graph features:** Ego-graph features are built using composite keys (`card1+card2+card5`, `card1+addr1`, `DeviceInfo+id_31`) exclusively over past transactions (`TransactionDT < target_TransactionDT`).
+- **30-day label delay assumption:** Prior fraud labels (`isFraud`) are only visible if at least **30 days** have elapsed before the target transaction timestamp. This mirrors real-world chargeback and dispute reporting lag.
+- **API error separation:** Transient API errors (`429`, timeout, `5xx`) are retried with backoff (`15s`, `30s`, `60s`) and left **pending** if unresolved. They are never falsified into `human_review`.
 - **Frozen evaluation:** Code, prompt, policy (`data_policy/risk_policy.md`), thresholds, and model (`gemini-3.5-flash-lite`) were locked under git tag **`eval-freeze`** (`999552f`) before running the 200-case final evaluation.
 
 ---
@@ -63,28 +65,16 @@ Chronological 70 / 15 / 15 split on TransactionDT (no random split)
 - **Model:** `gemini-3.5-flash-lite`
 - **Total flagged TEST rows:** `10,311` (fraud share: `0.2268`)
 - **Bootstrap:** `2,000` paired resamples (`seed=42`)
+- **JSONDecodeError rate across all 400 runs:** `10 / 200` (5.0%) without graph, `12 / 200` (6.0%) with graph, **`22 / 400` (5.5%) overall**.
 
-### Claiming Graph Benefit (Strictly Per Paired 95% Bootstrap Intervals)
+### Honest Interpretation & Structural Caveat
 
-**Supported benefit — `block_or_review` (reducing false-positive human reviews)**
-
-On the full 200-case set, `agent_with_graph` statistically reduced false-positive human reviews by:
-
-- **FPR difference:** `-0.0710` `[-0.1273, -0.0217]`
-- **Linked subset FPR difference:** `-0.0965` `[-0.1690, -0.0303]`
-- **Reweighted precision difference:** `+0.0133` `[+0.0039, +0.0248]`
-
-The graph-enabled agent approved **7 additional legitimate transactions with 0 fraud wrongly approved**.
-
-**No supported benefit — `block` (auto-blocking)**
-
-For auto-blocking, graph context was inconclusive or worse:
-
-- **Reweighted block precision:** `-0.1335` `[-0.2701, +0.0000]`
-- **FPR:** `+0.0404` `[-0.0000, +0.0891]`
-- **Recall:** `-0.0406` `[-0.1031, +0.0206]`
-
-All three intervals touch zero. Manual review also showed that 3 high-score fraud cases fell back to `human_review` due to `JSONDecodeError` formatting errors rather than graph logic.
+- **Structural asymmetry (design limitation):** Every evaluated test case scores at least `t_low`, and the policy only permits `approve` when there are `3+` linked transactions with `0` known fraud. Because only `agent_with_graph` can see linked transactions, `agent_without_graph` could structurally never approve.
+- **Small clearance gain (`block_or_review`):** On the 200-case set, `agent_with_graph` approved **7 of 100 legitimate cases** (`0` fraud wrongly approved), reducing false-positive human reviews by **`-0.0710` `[-0.1273, -0.0217]`** (`-0.0965` `[-0.1690, -0.0303]` on `linked_subset`) and raising reweighted `block_or_review` precision by **`+0.0133` `[+0.0039, +0.0248]`**. The remaining 93 legitimate cases still went to review or block.
+- **Auto-blocking (`block`) did not improve:** `agent_with_graph` achieved 50/50 block precision `0.7885` and recall `0.4100`, compared with `0.8393` and `0.4700` for `model_only` (no paired interval computed for `agent_with_graph` vs. `model_only`). Versus `agent_without_graph`, all `block` intervals touched zero:
+  - Reweighted precision: `-0.1335` `[-0.2701, +0.0000]`
+  - FPR: `+0.0404` `[-0.0000, +0.0891]`
+  - Recall: `-0.0406` `[-0.1031, +0.0206]`
 
 ### All 200 Cases (`all_200`: 100 fraud, 100 legitimate)
 
@@ -152,21 +142,6 @@ Graph context changed decisions on **23 cases: 11 helped and 12 hurt**.
 
 Graph context changed decisions on **22 cases: 11 helped and 11 hurt**.
 
-| Metric | model_only | agent_without_graph | agent_with_graph |
-|---|---:|---:|---:|
-| Pos=Block Precision (Reweighted) | 0.5621 | 0.6174 | 0.4681 |
-| Pos=Block Recall | 0.4861 | 0.4583 | 0.4167 |
-| Pos=Block FPR | 0.1111 | 0.0833 | 0.1389 |
-| Pos=B+R Precision (Reweighted) | 0.2268 | 0.2268 | 0.2453 |
-| Pos=B+R Recall | 1.0000 | 1.0000 | 1.0000 |
-| Pos=B+R FPR | 1.0000 | 1.0000 | 0.9028 |
-| Approve | 0 | 0 | 7 |
-| Review | 101 | 105 | 97 |
-| Block | 43 | 39 | 40 |
-| Fraud Approved | 0 | 0 | 0 |
-| Avg Latency (ms) | — | 17,643 | 13,989 |
-| Total Tokens | — | 256,913 | 306,365 |
-
 #### 95% Bootstrap Paired Differences
 
 `with_graph - without_graph`, `linked_subset`, reweighted:
@@ -181,68 +156,85 @@ Graph context changed decisions on **22 cases: 11 helped and 11 hurt**.
   - Recall: `+0.0000` `[+0.0000, +0.0000]`
   - FPR: **`-0.0965` `[-0.1690, -0.0303]`**
 
+### Post-Hoc Rule-Only Baseline (Added After `eval-freeze`, Zero LLM Calls)
+
+To check whether a simple rule could match the agent's approvals without an LLM:
+
+- **Untuned gray-zone rule:** `score <= t_high` AND `total_linked_count >= 3` AND `known_fraud_count == 0`.
+- On the same 200 test cases, the rule approved **40 transactions (33 legitimate, 7 fraud)**. This was too aggressive without a tighter `low_gray` cutoff.
+- In comparison, `agent_with_graph` approved **7 legitimate transactions and 0 fraud**.
+- A `low_gray` cutoff sweep script is available in `src/rule_baseline.py`. It currently falls back to `evals/dev_ids.json` because `val.parquet` does not store precomputed `model_score` values.
+
 ---
 
 ## Error Analysis Summary (30 Sampled Cases)
 
-Manual review of 30 final cases (`results/error_review_30.md`, `results/error_analysis.md`):
+Manual review of 30 final cases weighted toward graph-changed decisions (`results/error_analysis.md`; raw case list `results/error_review_30.md` removed from git to avoid committing Kaggle transaction IDs, labels, and amounts):
 
 | Category | Cases | Percentage | Description |
 |---|---:|---:|---|
-| `[OK]` | 19 / 30 | 63.3% | Correct decisions, including clean legitimate approvals and high-confidence fraud escalation. |
-| `[GUARDRAIL_FAIL]` | 9 / 30 | 30.0% | 8 `JSONDecodeError` errors (raw unescaped control characters / empty output) and 1 regex false positive extracting `5.0` from column name `card5`. |
-| `[WRONG_LOGIC]` | 1 / 30 | 3.3% | Approved a legitimate case (`3576719`) without citing `total_linked_count >= 3`. |
-| `[BAD_GRAPH_SIGNAL]` | 1 / 30 | 3.3% | Escalated a very low gray-zone legitimate score (`3559967`, `0.0299`) directly to `block` based on `known_fraud_count = 1`. |
+| `[OK]` | 19 / 30 | 63.3% | Grounded decisions, including legitimate approvals and high-confidence fraud escalation. |
+| `[GUARDRAIL_FAIL]` | 9 / 30 | 30.0% | 8 `JSONDecodeError` errors (raw control characters / empty output) and 1 regex false positive extracting `5.0` from column name `card5`. |
+| `[WRONG_LOGIC]` | 1 / 30 | 3.3% | Approved a legitimate case without citing `total_linked_count >= 3`. |
+| `[BAD_GRAPH_SIGNAL]` | 1 / 30 | 3.3% | Escalated a low gray-zone legitimate score directly to `block` based on `known_fraud_count = 1`. |
 
-Examples of reviewed cases:
+**Overall JSONDecodeError rate across 400 runs:** `22 / 400` (5.5%).
 
-- **Clean legitimate approvals:** `3503093`, `3546508`, `3494616`, `3492317`.
-- **High-confidence fraud escalation:** `3530393` — score `0.241`, 18 known fraud links, 24-second burst.
+---
+
+## Post-`eval-freeze` Changes & Next Steps (v2)
+
+- **Guardrail fix (applied after `eval-freeze`):** `verify_decision_against_tool_outputs` in `src/agent.py` now rejects empty `reasons` or empty `evidence` lists instead of passing silently. The `eval-freeze` tag (`999552f`) remains untouched.
+- **Deferred to v2:** Fixing `JSONDecodeError` control-character escaping and the `card5` identifier regex false positive, tested on a fresh evaluation sample.
 
 ---
 
 ## Limitations
 
-- **Approximate identity:** IEEE-CIS has no true account/user ID. Composite keys (`card1+card2+card5`, `card1+addr1`, `DeviceInfo+id_31`) are noisy proxies that can merge distinct users or split one user across devices.
-- **Single dataset:** Findings apply only to IEEE-CIS e-commerce transactions and may not generalize to banking, ACH, or other fraud domains.
-- **Small sample:** 200 flagged test cases (100 fraud / 100 legitimate) produce wide bootstrap intervals on `block` metrics. Subtle effects cannot be separated from noise.
-- **Fixed sampling defaults:** `gemini-3.5-flash-lite` ignores `temperature=0.0` and uses fixed provider sampling defaults, introducing variance and occasional malformed JSON control characters.
-- **No Kaggle data committed:** Raw CSVs and derived dataset rows are excluded per competition rules.
+- **Approximate identity:** IEEE-CIS has no true account/user ID. Composite keys (`card1+card2+card5`, `card1+addr1`, `DeviceInfo+id_31`) are noisy proxies.
+- **Single dataset:** Findings apply only to IEEE-CIS e-commerce transactions.
+- **Small sample:** 200 flagged test cases (100 fraud / 100 legitimate) produce wide bootstrap intervals on `block` metrics.
+- **Fixed sampling defaults:** `gemini-3.5-flash-lite` ignores `temperature=0.0` and uses provider defaults.
+- **Reproducibility on a fresh clone:** `data/` and `results/final_cache/` are gitignored per Kaggle rules. A fresh clone cannot run `src/evaluate.py` or populate the Gradio demo without first downloading the dataset and regenerating local cache files. Aggregate results are committed in `results/final/table.md` and `results/final/metrics.json`.
 
 ---
 
-## Run Steps
+## Install & Run Steps
 
-### 1. Run Unit & Guardrail Tests
+### 1. Environment Setup
 
 ```bash
+uv venv
+uv pip install -r requirements.txt
+```
+
+### 2. Download Kaggle Data (Required for Full Pipeline)
+
+Download `train_transaction.csv` and `train_identity.csv` from the **IEEE-CIS Fraud Detection** competition on Kaggle and place them in `data/raw/`.
+
+### 3. Run Unit & Guardrail Tests
+
+```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
 
-### 2. Reproduce Part 7B Metrics (Zero API Calls)
+### 4. Reproduce Part 7B Metrics (Requires Local `results/final_cache/`)
 
-Uses the 400 cached agent results in `results/final_cache/`.
-
-```bash
+```powershell
 .venv\Scripts\python.exe src\evaluate.py
 ```
 
-Outputs:
+### 5. Run Offline Cached Gradio Demo (Requires Local `results/final_cache/`)
 
-- `results/final/metrics.json`
-- `results/final/table.md`
-
-### 3. Re-export the 30-Case Manual Error Review Sample
-
-```bash
-.venv\Scripts\python.exe src\export_error_review.py
+```powershell
+.venv\Scripts\python.exe app.py
 ```
 
-### 4. (Optional) Resume Live Final Run
+### 6. (Optional) Resume Live Final Run
 
-Requires `GOOGLE_API_KEY` in `.env`. The evaluation is already complete at 400/400 cached cases.
+Requires `GOOGLE_API_KEY` in `.env`.
 
-```bash
+```powershell
 .venv\Scripts\python.exe -c "from src.agent import run_final_alternating; run_final_alternating()"
 ```
 
@@ -250,7 +242,8 @@ Requires `GOOGLE_API_KEY` in `.env`. The evaluation is already complete at 400/4
 
 ## Reproducibility
 
-The final evaluation is frozen under Git tag `eval-freeze` (`999552f`).
-
-The evaluation uses cached agent outputs, allowing the reported metrics to be reproduced without additional API calls.
+- The final evaluation is frozen under Git tag `eval-freeze` (`999552f`).
+- The aggregate results are committed in `results/final/table.md` and `results/final/metrics.json`.
+- Raw Kaggle data and generated cache files are excluded from Git.
+- Reproducing the full evaluation requires downloading the dataset and generating the local cache.
 

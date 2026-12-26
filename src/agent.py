@@ -213,6 +213,12 @@ def verify_decision_against_tool_outputs(
     if not tool_outputs:
         return False, "guardrail_failed: no tool outputs recorded"
 
+    if not decision.reasons or not any(r.strip() for r in decision.reasons):
+        return False, "guardrail_failed: empty reasons"
+
+    if not decision.evidence:
+        return False, "guardrail_failed: empty evidence"
+
     # 1. Check every evidence item matches a tool output
     for ev in decision.evidence:
         if ev.tool not in tool_outputs:
